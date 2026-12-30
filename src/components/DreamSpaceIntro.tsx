@@ -713,10 +713,10 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
               Commercial Growth Proposal · Karachi, Pakistan
             </p>
             <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#FAF8F4] text-balance">
-              Build Your Home World — Four Material Divisions, One Digital Standard
+              Build Your Home World: Four Material Divisions, One Digital Standard
             </h1>
             <p className="text-xs text-[#C9C3B8]">
-              Wood · Metal · Fibreglass · Glass — Click the pavilion or press Enter to step inside.
+              Wood · Metal · Fibreglass · Glass · Click the pavilion or press Enter to step inside.
             </p>
           </div>
 

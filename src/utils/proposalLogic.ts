@@ -55,6 +55,26 @@ export function convertPkrAmount(amountPkr: number, currency: CurrencyCode): num
   return Math.round(converted / roundTo) * roundTo;
 }
 
+export const SCRATCH_UNLOCK_THRESHOLD = 0.45;
+
+export function calculateScratchedRatio(alphaValues: Uint8ClampedArray | number[]): number {
+  if (alphaValues.length === 0) return 0;
+  let cleared = 0;
+  for (let i = 0; i < alphaValues.length; i += 1) {
+    if (alphaValues[i] < 128) {
+      cleared += 1;
+    }
+  }
+  return cleared / alphaValues.length;
+}
+
+export function shouldUnlockScratchCard(
+  scratchedRatio: number,
+  threshold: number = SCRATCH_UNLOCK_THRESHOLD,
+): boolean {
+  return scratchedRatio >= threshold;
+}
+
 export function formatCurrencyRange(
   rangePkr: [number, number],
   currency: CurrencyCode,
@@ -62,7 +82,7 @@ export function formatCurrencyRange(
   const { symbol } = CURRENCY_RATES[currency];
   const min = convertPkrAmount(rangePkr[0], currency).toLocaleString('en-US');
   const max = convertPkrAmount(rangePkr[1], currency).toLocaleString('en-US');
-  return `${symbol} ${min} – ${max}`;
+  return `${symbol} ${min} to ${max}`;
 }
 
 export function calculateInvestmentEstimate(

@@ -108,7 +108,7 @@ export function Chapter02Audit() {
               </h3>
             </div>
             <p className="text-xs text-[#B5AFA4] max-w-sm">
-              Each division attracts a distinct buyer intent—requiring tailored photography, Reels, and landing pages.
+              Each division attracts a distinct buyer intent, requiring tailored visual storytelling, Reels, and landing pages.
             </p>
           </div>
 

@@ -47,10 +47,10 @@ export function Chapter07Commercial({ onOpenConsult }: Chapter07CommercialProps)
             Chapter 07 · Implementation Roadmap & Commercial Framework
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#F3EFE6] text-balance">
-            Ninety-Day Execution Sequence and Modular Partnership Scope
+            Ninety Day Execution Sequence and Modular Partnership Scope
           </h2>
           <p className="text-base leading-relaxed text-[#B5AFA4]">
-            Designed for a {CLIENT_PROFILE.engagementDuration}. Figures below represent indicative scope ranges—final monthly retainer and ad budgets are confirmed jointly following technical onboarding and shoot-day alignment.
+            Designed for a {CLIENT_PROFILE.engagementDuration}. Figures below represent indicative scope ranges, and final monthly retainer and ad budgets are confirmed jointly following technical onboarding and shoot alignment.
           </p>
         </div>
 
@@ -134,7 +134,7 @@ export function Chapter07Commercial({ onOpenConsult }: Chapter07CommercialProps)
               <div className="rounded-md border border-white/12 bg-[#1B1B22] p-5 space-y-2">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h4 className="text-base font-semibold text-[#F3EFE6]">
-                    Core 8-Layer Monthly Growth Retainer
+                    Core 8 Layer Monthly Growth Retainer
                   </h4>
                   <span className="font-mono-nums text-sm font-semibold text-[#DFB55B]">
                     {formatCurrencyRange(BASE_RETAINER_PKR_RANGE, currency)} / mo
@@ -219,7 +219,7 @@ export function Chapter07Commercial({ onOpenConsult }: Chapter07CommercialProps)
 
                 <div className="flex flex-col gap-1 border-b border-white/10 pb-3">
                   <dt className="text-xs text-[#B5AFA4]">
-                    One-Time Build / Trade Assets ({estimate.selectedCount} module{estimate.selectedCount === 1 ? '' : 's'} selected)
+                    One Time Build & Trade Assets ({estimate.selectedCount} module{estimate.selectedCount === 1 ? '' : 's'} selected)
                   </dt>
                   <dd className="font-mono-nums text-lg font-medium text-[#F3EFE6]">
                     {estimate.oneTimeFormatted ?? 'None selected'}
@@ -245,7 +245,7 @@ export function Chapter07Commercial({ onOpenConsult }: Chapter07CommercialProps)
                   Confirm Scope & Book Strategy Call
                 </button>
                 <p className="text-[11px] leading-relaxed text-[#B5AFA4]">
-                  Commercial terms: 6-month initial growth horizon · Final figures confirmed upon showroom & workshop scope walkthrough.
+                  Commercial terms: 6 month initial growth horizon · Final figures confirmed upon showroom & workshop scope walkthrough.
                 </p>
               </div>
             </div>

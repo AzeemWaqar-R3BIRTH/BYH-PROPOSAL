@@ -14,7 +14,7 @@ export function ByhLogo({ variant = 'dark-surface', size = 'md' }: BrandLogoProp
       <span className="inline-flex items-center justify-center">
         <img
           src={CLIENT_PROFILE.logoLightPath}
-          alt="B.Y.H World — Create Your Dream Space"
+          alt="B.Y.H World, Create Your Dream Space"
           referrerPolicy="no-referrer"
           className={`${heightClass} w-auto object-contain select-none`}
         />
@@ -26,13 +26,13 @@ export function ByhLogo({ variant = 'dark-surface', size = 'md' }: BrandLogoProp
     <span className="inline-flex items-center justify-center">
       <img
         src={CLIENT_PROFILE.logoPath}
-        alt="B.Y.H World — Create Your Dream Space"
+        alt="B.Y.H World, Create Your Dream Space"
         referrerPolicy="no-referrer"
         className={`${heightClass} w-auto object-contain select-none print:hidden`}
       />
       <img
         src={CLIENT_PROFILE.logoLightPath}
-        alt="B.Y.H World — Create Your Dream Space"
+        alt="B.Y.H World, Create Your Dream Space"
         referrerPolicy="no-referrer"
         className={`${heightClass} w-auto object-contain select-none hidden print:block`}
       />

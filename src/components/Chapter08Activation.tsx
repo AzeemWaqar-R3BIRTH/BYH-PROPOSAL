@@ -1,16 +1,19 @@
 import { Download, Mail, MessageSquare, Phone, RotateCcw } from 'lucide-react';
 import { AGENCY_CONFIG, CLIENT_PROFILE } from '../data/byhProposalData';
 import { DualBrandLockup } from './BrandLockup';
+import { ScratchOffReveal } from './ScratchOffReveal';
 
 interface Chapter08ActivationProps {
   onDownloadPdf: () => void;
   onOpenConsult: () => void;
+  onClaimAllocation: () => void;
   onReplayIntro: () => void;
 }
 
 export function Chapter08Activation({
   onDownloadPdf,
   onOpenConsult,
+  onClaimAllocation,
   onReplayIntro,
 }: Chapter08ActivationProps) {
   return (
@@ -52,6 +55,8 @@ export function Chapter08Activation({
               </button>
             </div>
           </div>
+
+          <ScratchOffReveal onClaimAllocation={onClaimAllocation} />
 
           {/* Direct Rex Media Contact Channels */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

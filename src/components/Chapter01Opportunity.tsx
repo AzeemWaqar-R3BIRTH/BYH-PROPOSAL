@@ -48,7 +48,7 @@ export function Chapter01Opportunity({
 
               <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-[#B5AFA4]">
                 B.Y.H World brings Wood, Metal, Fibreglass, and Glass fabrication together for bespoke residential and commercial spaces in Karachi. Yet online, prospects still encounter a minimal web footprint on{' '}
-                <span className="font-medium text-[#F3EFE6]">byhworld.com</span> and limited search discovery—allowing standardized retail showrooms to capture early buyer attention.
+                <span className="font-medium text-[#F3EFE6]">byhworld.com</span> and limited search discovery, allowing standardized retail showrooms to capture early buyer attention.
               </p>
             </div>
 
@@ -58,7 +58,7 @@ export function Chapter01Opportunity({
                 onClick={onExploreArchitecture}
                 className="inline-flex items-center gap-2 rounded-md bg-[#C8942B] px-6 py-3 text-sm font-semibold text-[#111114] hover:bg-[#DFB55B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Explore 8-Layer Growth System</span>
+                <span>Explore 8 Layer Growth System</span>
                 <ArrowDownRight className="h-4 w-4" />
               </button>
 

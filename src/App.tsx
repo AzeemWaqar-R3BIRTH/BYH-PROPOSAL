@@ -20,6 +20,7 @@ function shouldAutostartProposal(): boolean {
 export default function App() {
   const [introComplete, setIntroComplete] = useState<boolean>(shouldAutostartProposal);
   const [consultOpen, setConsultOpen] = useState(false);
+  const [consultNotes, setConsultNotes] = useState('');
 
   useEffect(() => {
     document.body.dataset.proposalState = introComplete ? 'proposal' : 'intro';
@@ -46,13 +47,18 @@ export default function App() {
     }
   };
 
+  const handleOpenConsult = (prefillNotes = '') => {
+    setConsultNotes(prefillNotes);
+    setConsultOpen(true);
+  };
+
   if (!introComplete) {
     return <DreamSpaceIntro onComplete={handleCompleteIntro} />;
   }
 
   return (
     <div className="min-h-screen bg-[#0D0D10] text-[#F3EFE6]">
-      <HeaderNav onOpenConsult={() => setConsultOpen(true)} />
+      <HeaderNav onOpenConsult={() => handleOpenConsult('')} />
 
       <main>
         <Chapter01Opportunity
@@ -64,16 +70,22 @@ export default function App() {
         <Chapter04Architecture />
         <Chapter05Discovery />
         <Chapter06Content />
-        <Chapter07Commercial onOpenConsult={() => setConsultOpen(true)} />
+        <Chapter07Commercial onOpenConsult={() => handleOpenConsult('')} />
         <Chapter08Activation
           onDownloadPdf={handleDownloadPdf}
-          onOpenConsult={() => setConsultOpen(true)}
+          onOpenConsult={() => handleOpenConsult('')}
+          onClaimAllocation={() =>
+            handleOpenConsult(
+              'Claiming BYHLAUNCH complimentary first Karachi workshop & finished space production shoot allocation.',
+            )
+          }
           onReplayIntro={handleReplayIntro}
         />
       </main>
 
       <ConsultationModal
         isOpen={consultOpen}
+        initialNotes={consultNotes}
         onClose={() => setConsultOpen(false)}
       />
     </div>

@@ -58,7 +58,7 @@ export function Chapter04Architecture() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-medium tracking-wide text-[#DFB55B]">
-              Chapter 04 · The Eight-Layer Growth Architecture
+              Chapter 04 · The Eight Layer Growth Architecture
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FAF8F4] text-balance">
               An Interactive Blueprint Connecting Four Craft Divisions to Qualified Revenue

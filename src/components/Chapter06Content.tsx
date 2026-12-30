@@ -50,14 +50,14 @@ export function Chapter06Content() {
                 Trade & Retention Loop
               </span>
               <h3 className="font-display text-xl font-semibold text-[#F3EFE6]">
-                Architect Partnerships & Phase-Two Commissions
+                Architect Partnerships & Phase Two Commissions
               </h3>
               <p className="text-sm leading-relaxed text-[#B5AFA4]">
-                Residential clients rarely furnish every room at once, and architects specify repeatedly across projects. Structured post-handover follow-up and trade sample kits convert single rooms into multi-year accounts.
+                Residential clients rarely furnish every room at once, and architects specify repeatedly across projects. Structured post handover follow up and trade sample kits convert single rooms into multi year accounts.
               </p>
             </div>
             <p className="border-t border-white/12 pt-3 text-xs text-[#DFB55B]">
-              Deliverables: Architect Dossier · Material Swatch Kit · 90-Day Post-Handover Check-in
+              Deliverables: Architect Dossier · Material Swatch Kit · 90 Day Post Handover Review
             </p>
           </article>
         </div>

@@ -4,25 +4,25 @@ const DISCOVERY_JOURNEY = [
     stage: 'Intent & Search Discovery',
     channels: 'Google Search · Google Maps · AI Answer Engines (GEO/AIO)',
     whatChanges:
-      'Structure byhworld.com with clear schema markup, Karachi service geography, and division-level pages for bespoke wood furniture, architectural metalwork, sculpted fibreglass, and structural glass.',
+      'Structure byhworld.com with clear schema markup, Karachi service geography, and division level pages for bespoke wood furniture, architectural metalwork, sculpted fibreglass, and structural glass.',
     outcome:
       'Qualified homeowners and architects searching Karachi interior fabrication find B.Y.H World alongside accurate material capabilities.',
   },
   {
     step: '02',
     stage: 'Digital Showroom Validation',
-    channels: 'byhworld.com Multi-Division Galleries · @byhworld',
+    channels: 'byhworld.com Multi Division Galleries · @byhworld',
     whatChanges:
       'Replace the current placeholder domain state with dedicated division showcases, project specifications, and workshop craft documentation.',
     outcome:
-      'Builds pre-meeting confidence so prospects arrive already convinced of B.Y.H World’s four-material engineering standard.',
+      'Builds prior confidence so prospects arrive already convinced of B.Y.H World’s four material engineering standard.',
   },
   {
     step: '03',
     stage: 'Local Reputation & Maps Proof',
-    channels: 'Google Business Profile · Post-Handover Review Flow',
+    channels: 'Google Business Profile · Post Handover Review Flow',
     whatChanges:
-      'Verify showroom/studio listing details, publish architectural photography, and collect genuine client reviews after project completion.',
+      'Verify showroom and studio listing details, publish architectural case studies, and collect genuine client reviews after project completion.',
     outcome:
       'Establishes transparent local trust without relying solely on private referrals.',
   },
@@ -52,7 +52,7 @@ export function Chapter05Discovery() {
             Turning byhworld.com and Local Search Into a Qualified Consultation Funnel
           </h2>
           <p className="text-base leading-relaxed text-[#B5AFA4]">
-            Rather than promising artificial search rankings, Rex Media builds the verifiable technical foundation—clean site architecture, local business signals, and structured WhatsApp qualification—that search engines and discerning buyers reward.
+            Rather than promising artificial search rankings, Rex Media builds the verifiable technical foundation across clean site architecture, local business signals, and structured WhatsApp qualification that search engines and discerning buyers reward.
           </p>
         </div>
 
@@ -115,7 +115,7 @@ export function Chapter05Discovery() {
 
               <div className="rounded-md border border-white/10 bg-[#1B1B20] p-4 space-y-2">
                 <h4 className="text-sm font-semibold text-[#F3EFE6]">
-                  WhatsApp Context Pre-Fill
+                  WhatsApp Context Prefill
                 </h4>
                 <p className="text-xs leading-relaxed text-[#B5AFA4]">
                   Website enquiry buttons pass selected division, property zone, and scope summary directly into WhatsApp so teams respond faster.
@@ -127,7 +127,7 @@ export function Chapter05Discovery() {
                   AI & Entity Clarity (GEO)
                 </h4>
                 <p className="text-xs leading-relaxed text-[#B5AFA4]">
-                  Structured JSON-LD business, service, and FAQ data helps AI assistants accurately cite B.Y.H World’s capabilities in Karachi.
+                  Structured Schema business, service, and FAQ data helps AI assistants accurately cite B.Y.H World’s capabilities in Karachi.
                 </p>
               </div>
             </div>

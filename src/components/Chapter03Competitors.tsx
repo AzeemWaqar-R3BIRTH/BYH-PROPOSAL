@@ -4,7 +4,7 @@ import { COMPETITORS } from '../data/byhProposalData';
 const THREE_ADVANTAGES = [
   {
     number: '01',
-    title: 'Single-Source Four-Material Execution',
+    title: 'Single Source Four Material Execution',
     description:
       'While national retailers standardize around catalog wood and boutique studios subcontract metalwork and glazing, B.Y.H World can own the narrative of unified Wood, Metal, Fibreglass, and Glass accountability.',
   },
@@ -12,13 +12,13 @@ const THREE_ADVANTAGES = [
     number: '02',
     title: 'Bespoke Architectural Range Beyond Catalog Sizing',
     description:
-      'Homeowners in DHA and Clifton renovating villas or executive offices rarely fit off-the-shelf modular dimensions. Custom-engineered spatial fabrication eliminates dead corners and material mismatches.',
+      'Homeowners in DHA and Clifton renovating villas or executive offices rarely fit off the shelf modular dimensions. Custom engineered spatial fabrication eliminates dead corners and material mismatches.',
   },
   {
     number: '03',
     title: 'Dual Consumer & Architect Trade Positioning',
     description:
-      'Instead of competing only for retail walk-ins against Habitt or ChenOne, B.Y.H World can operate as both a direct client studio and the preferred fabrication house for Karachi architects.',
+      'Instead of competing only for retail walk ins against Habitt or ChenOne, B.Y.H World can operate as both a direct client studio and the preferred fabrication house for Karachi architects.',
   },
 ];
 
@@ -41,7 +41,7 @@ export function Chapter03Competitors() {
             How B.Y.H World Competes Against National Retailers and DHA Boutique Studios
           </h2>
           <p className="text-base leading-relaxed text-[#B5AFA4]">
-            Five verified market benchmarks across Karachi’s furniture and interior design ecosystem—assessed strictly on positioning, digital presentation, and custom fabrication scope without fabricated performance figures.
+            Five verified market benchmarks across Karachi’s furniture and interior design ecosystem, assessed strictly on positioning, digital presentation, and custom fabrication scope without fabricated performance figures.
           </p>
         </div>
 
@@ -130,7 +130,7 @@ export function Chapter03Competitors() {
 
               <div className="rounded-md border border-[#C8942B]/35 bg-[#1F1D18] p-4 space-y-1.5">
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-[#DFB55B]">
-                  Rex Media Counter-Strategy
+                  Rex Media Counter Strategy
                 </h4>
                 <p className="text-sm leading-relaxed text-[#F3EFE6]">
                   {activeCompetitor.counterStrategy}
@@ -149,7 +149,7 @@ export function Chapter03Competitors() {
                 <th className="py-3.5 px-4">Website & Catalogue</th>
                 <th className="py-3.5 px-4">Reels & Video</th>
                 <th className="py-3.5 px-4">Local Search Discovery</th>
-                <th className="py-3.5 px-4">Multi-Material Fabrication</th>
+                <th className="py-3.5 px-4">Multi Material Fabrication</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/8">
@@ -177,7 +177,7 @@ export function Chapter03Competitors() {
                   B.Y.H World (Target State)
                 </td>
                 <td className="py-3.5 px-4">
-                  4-Division Digital Showroom
+                  4 Division Digital Showroom
                 </td>
                 <td className="py-3.5 px-4">
                   Workshop Craft + Space Reveals

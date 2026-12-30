@@ -1,5 +1,5 @@
 import { CheckCircle2, X } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { AGENCY_CONFIG } from '../data/byhProposalData';
 import {
   validateConsultationForm,
@@ -8,25 +8,35 @@ import {
 
 interface ConsultationModalProps {
   isOpen: boolean;
+  initialNotes?: string;
   onClose: () => void;
 }
 
 const SCOPE_OPTIONS = [
-  'Full 6-Month Growth Retainer + byhworld.com Showroom',
-  'Core 8-Layer Monthly Growth Retainer',
-  'Digital Showroom Build + 4-Division Production',
+  'Full 6 Month Growth Retainer + byhworld.com Showroom',
+  'Core 8 Layer Monthly Growth Retainer',
+  'Digital Showroom Build + 4 Division Production',
   'Trade & Architect B2B Positioning Program',
 ];
 
-export function ConsultationModal({ isOpen, onClose }: ConsultationModalProps) {
+export function ConsultationModal({ isOpen, initialNotes = '', onClose }: ConsultationModalProps) {
   const [form, setForm] = useState<ConsultationFormInput>({
     fullName: '',
     contact: '',
     projectScope: SCOPE_OPTIONS[0],
-    notes: '',
+    notes: initialNotes,
   });
   const [errors, setErrors] = useState<Partial<Record<keyof ConsultationFormInput, string>>>({});
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setForm((prev) => ({
+        ...prev,
+        notes: initialNotes,
+      }));
+    }
+  }, [isOpen, initialNotes]);
 
   if (!isOpen) return null;
 
@@ -201,7 +211,7 @@ export function ConsultationModal({ isOpen, onClose }: ConsultationModalProps) {
                 Send via WhatsApp
               </a>
               <a
-                href={`mailto:${AGENCY_CONFIG.email}?subject=${encodeURIComponent(`B.Y.H World Strategy Call — ${form.fullName}`)}&body=${encodeURIComponent(`Scope: ${form.projectScope}\nContact: ${form.contact}\nNotes: ${form.notes}`)}`}
+                href={`mailto:${AGENCY_CONFIG.email}?subject=${encodeURIComponent(`B.Y.H World Strategy Call: ${form.fullName}`)}&body=${encodeURIComponent(`Scope: ${form.projectScope}\nContact: ${form.contact}\nNotes: ${form.notes}`)}`}
                 className="inline-flex items-center justify-center rounded-md border border-white/20 bg-[#1B1B20] px-4 py-2.5 text-xs font-semibold text-[#F3EFE6] hover:border-[#C8942B]"
               >
                 Email Rex Media
