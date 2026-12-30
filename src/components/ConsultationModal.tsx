@@ -66,9 +66,9 @@ export function ConsultationModal({ isOpen, initialNotes = '', onClose }: Consul
       role="dialog"
       aria-modal="true"
       aria-labelledby="consult-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 py-6 no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 py-4 sm:py-6 no-print"
     >
-      <div className="relative w-full max-w-lg rounded-lg border border-white/15 bg-[#151519] p-6 sm:p-8 text-[#F3EFE6] shadow-2xl">
+      <div className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-lg border border-white/15 bg-[#151519] p-5 sm:p-8 text-[#F3EFE6] shadow-2xl">
         <button
           type="button"
           onClick={handleResetAndClose}
@@ -105,7 +105,7 @@ export function ConsultationModal({ isOpen, initialNotes = '', onClose }: Consul
                 value={form.fullName}
                 onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                 placeholder="e.g. Bilal / B.Y.H World Leadership"
-                className="w-full rounded-md border border-white/15 bg-[#0D0D10] px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder:text-[#7A756D] focus:border-[#C8942B] focus:outline-none"
+                className="w-full rounded-md border border-white/15 bg-[#0D0D10] px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#7A756D] focus:border-[#C8942B] focus:outline-none"
               />
               {errors.fullName && (
                 <p className="text-xs text-[#F28B82]">{errors.fullName}</p>
@@ -122,7 +122,7 @@ export function ConsultationModal({ isOpen, initialNotes = '', onClose }: Consul
                 value={form.contact}
                 onChange={(e) => setForm({ ...form, contact: e.target.value })}
                 placeholder="+92 300 ... or your@email.com"
-                className="w-full rounded-md border border-white/15 bg-[#0D0D10] px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder:text-[#7A756D] focus:border-[#C8942B] focus:outline-none"
+                className="w-full rounded-md border border-white/15 bg-[#0D0D10] px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#7A756D] focus:border-[#C8942B] focus:outline-none"
               />
               {errors.contact && (
                 <p className="text-xs text-[#F28B82]">{errors.contact}</p>
@@ -137,7 +137,7 @@ export function ConsultationModal({ isOpen, initialNotes = '', onClose }: Consul
                 id="consult-scope"
                 value={form.projectScope}
                 onChange={(e) => setForm({ ...form, projectScope: e.target.value })}
-                className="w-full rounded-md border border-white/15 bg-[#0D0D10] px-3.5 py-2.5 text-sm text-[#F3EFE6] focus:border-[#C8942B] focus:outline-none"
+                className="w-full rounded-md border border-white/15 bg-[#0D0D10] px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] focus:border-[#C8942B] focus:outline-none"
               >
                 {SCOPE_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -160,21 +160,21 @@ export function ConsultationModal({ isOpen, initialNotes = '', onClose }: Consul
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
                 placeholder="Share preferred shoot dates, Karachi studio location, or priority divisions..."
-                className="w-full rounded-md border border-white/15 bg-[#0D0D10] px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder:text-[#7A756D] focus:border-[#C8942B] focus:outline-none"
+                className="w-full rounded-md border border-white/15 bg-[#0D0D10] px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#7A756D] focus:border-[#C8942B] focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 pt-2">
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="rounded-md border border-white/15 px-4 py-2.5 text-xs font-medium text-[#F3EFE6] hover:border-[#C8942B] cursor-pointer"
+                className="min-h-[44px] sm:min-h-0 rounded-md border border-white/15 px-4 py-2.5 text-xs font-medium text-[#F3EFE6] hover:border-[#C8942B] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-md bg-[#C8942B] px-5 py-2.5 text-xs font-semibold text-[#111114] hover:bg-[#DFB55B] transition-colors cursor-pointer"
+                className="min-h-[44px] sm:min-h-0 rounded-md bg-[#C8942B] px-5 py-2.5 text-xs font-semibold text-[#111114] hover:bg-[#DFB55B] transition-colors cursor-pointer"
               >
                 Confirm Request
               </button>

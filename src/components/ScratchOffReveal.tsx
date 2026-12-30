@@ -69,26 +69,40 @@ export function ScratchOffReveal({
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('B.Y.H WORLD  ·  REX MEDIA', width / 2, height / 2 - 26);
+    const maxTextWidth = width - 48;
+    const headlineSize = Math.max(15, Math.min(22, Math.round(width / 19)));
+    const eyebrowSize = Math.max(9.5, Math.min(11, Math.round(width / 36)));
+    const hintSize = Math.max(10, Math.min(12, Math.round(width / 33)));
 
-    ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Scratch to Reveal Monthly Retainer', width / 2, height / 2 + 2);
+    ctx.font = `600 ${eyebrowSize}px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText('B.Y.H WORLD  ·  REX MEDIA', width / 2, height / 2 - 26, maxTextWidth);
 
-    ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+    ctx.font = `700 ${headlineSize}px "Cormorant Garamond", Georgia, serif`;
+    ctx.fillText('Scratch to Reveal Monthly Retainer', width / 2, height / 2 + 2, maxTextWidth);
+
+    ctx.font = `500 ${hintSize}px "Plus Jakarta Sans", sans-serif`;
     ctx.fillStyle = 'rgba(21, 18, 13, 0.78)';
-    ctx.fillText('Drag across this metallic seal with mouse or touch', width / 2, height / 2 + 30);
+    ctx.fillText('Drag across this seal with mouse or touch', width / 2, height / 2 + 28, maxTextWidth);
   }, []);
 
   useEffect(() => {
     paintGoldFoil();
+    const canvas = canvasRef.current;
     const handleResize = () => {
       if (!revealed) {
         paintGoldFoil();
       }
     };
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    let observer: ResizeObserver | null = null;
+    if (canvas && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(handleResize);
+      observer.observe(canvas);
+    }
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      observer?.disconnect();
+    };
   }, [paintGoldFoil, revealed]);
 
   const measureProgress = useCallback((force = false) => {
@@ -166,19 +180,19 @@ export function ScratchOffReveal({
     <div
       data-testid="scratch-reveal-card"
       data-revealed={revealed ? 'true' : 'false'}
-      className="flex flex-col justify-between space-y-5 rounded-lg border border-[#C8942B]/35 bg-[#0D0D10] p-6 sm:p-8 text-[#F3EFE6]"
+      className="flex flex-col justify-between space-y-5 rounded-lg border border-[#C8942B]/35 bg-[#0D0D10] p-5 sm:p-8 text-[#F3EFE6] print-accent-panel print-avoid-break"
     >
-      <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-white/10 pb-4">
+        <div className="min-w-0">
           <p className="text-xs font-medium text-[#DFB55B]">
             Monthly Investment ({currency})
           </p>
-          <h4 className="mt-1 font-display text-2xl font-semibold text-[#F3EFE6]">
+          <h4 className="mt-1 font-display text-2xl font-semibold text-[#F3EFE6] leading-tight">
             Total Monthly Retainer
           </h4>
         </div>
 
-        <div className="flex items-center gap-2 no-print">
+        <div className="flex items-center gap-2 self-start sm:self-auto no-print shrink-0">
           {!revealed ? (
             <>
               <span className="font-mono-nums text-xs text-[#B5AFA4]">
@@ -187,7 +201,7 @@ export function ScratchOffReveal({
               <button
                 type="button"
                 onClick={() => setRevealed(true)}
-                className="rounded-md border border-white/20 bg-[#17171C] px-3 py-1.5 text-xs font-medium text-[#F3EFE6] hover:border-[#C8942B] transition-colors whitespace-nowrap cursor-pointer"
+                className="rounded-md border border-white/20 bg-[#17171C] px-3 py-1.5 text-xs font-medium text-[#F3EFE6] hover:border-[#C8942B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Reveal
               </button>
@@ -207,16 +221,16 @@ export function ScratchOffReveal({
       </div>
 
       {/* Scratch Surface + Revealed Monthly Retainer */}
-      <div className="relative overflow-hidden rounded-lg border border-[#C8942B]/35 bg-[#16161B] min-h-[210px] flex items-center justify-center">
-        <div className="w-full px-6 py-8 text-center space-y-3 select-none">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#DFB55B]">
+      <div className="relative overflow-hidden rounded-lg border border-[#C8942B]/35 bg-[#16161B] min-h-[200px] sm:min-h-[210px] print:min-h-0 flex items-center justify-center">
+        <div className="w-full px-5 sm:px-6 py-7 sm:py-8 print:py-5 text-center space-y-2.5 sm:space-y-3 select-none">
+          <p className="text-[11px] sm:text-xs font-medium uppercase tracking-widest text-[#DFB55B]">
             All 8 Core Services Included
           </p>
-          <p className="font-mono-nums text-4xl sm:text-5xl font-semibold tracking-tight text-[#F3EFE6]">
+          <p className="font-mono-nums text-3xl sm:text-5xl print:text-4xl font-semibold tracking-tight text-[#F3EFE6]">
             {formattedAmount}
           </p>
           <p className="text-sm text-[#B5AFA4]">per month</p>
-          <p className="pt-2 text-xs text-[#B5AFA4]">
+          <p className="pt-1.5 text-xs text-[#B5AFA4]">
             Paid media advertising spend is separate and billed directly to ad platforms.
           </p>
         </div>

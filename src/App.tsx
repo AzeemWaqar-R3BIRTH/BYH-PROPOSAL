@@ -57,7 +57,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0D0D10] text-[#F3EFE6]">
+    <div className="min-h-dvh bg-[#0D0D10] text-[#F3EFE6] overflow-x-clip print:bg-white print:text-[#141416]">
       <HeaderNav onOpenConsult={() => handleOpenConsult('')} />
 
       <main>

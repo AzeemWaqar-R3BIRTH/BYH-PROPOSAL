@@ -17,8 +17,8 @@ export function HeaderNav({ onOpenConsult }: HeaderNavProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0D0D10]/95 backdrop-blur-sm no-print">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-4">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0D0D10]/95 backdrop-blur-sm no-print pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 py-3.5 sm:py-4">
         {/* Zone 1: Single-line Brand Title */}
         <a
           href="#opportunity"
@@ -58,7 +58,7 @@ export function HeaderNav({ onOpenConsult }: HeaderNavProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex md:hidden items-center justify-center rounded-md border border-white/15 p-2 text-[#F3EFE6] hover:border-[#C8942B] cursor-pointer"
+            className="inline-flex md:hidden min-h-[40px] min-w-[40px] items-center justify-center rounded-md border border-white/15 p-2 text-[#F3EFE6] hover:border-[#C8942B] cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -66,14 +66,14 @@ export function HeaderNav({ onOpenConsult }: HeaderNavProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-t border-white/10 bg-[#131317] px-6 py-4 md:hidden">
-          <nav className="flex flex-col gap-3 text-sm font-medium text-[#F3EFE6]">
+        <div className="border-t border-white/10 bg-[#131317] px-4 sm:px-6 py-4 md:hidden">
+          <nav className="flex flex-col gap-1 text-sm font-medium text-[#F3EFE6]">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 hover:text-[#DFB55B]"
+                className="flex min-h-[44px] items-center border-b border-white/8 last:border-b-0 hover:text-[#DFB55B]"
               >
                 {item.label}
               </a>
@@ -84,7 +84,7 @@ export function HeaderNav({ onOpenConsult }: HeaderNavProps) {
                 setMobileMenuOpen(false);
                 onOpenConsult();
               }}
-              className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-[#C8942B] px-4 py-2.5 text-sm font-semibold text-[#111114] hover:bg-[#DFB55B] cursor-pointer"
+              className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#C8942B] px-4 py-2.5 text-sm font-semibold text-[#111114] hover:bg-[#DFB55B] cursor-pointer"
             >
               Book Consultation
             </button>

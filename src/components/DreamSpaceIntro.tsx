@@ -138,8 +138,12 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
     scene.environment = envTexture;
     pmremGenerator.dispose();
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 80);
-    camera.position.set(0, 3.05, 11.4);
+    const isPortrait = width / Math.max(height, 1) < 0.85;
+    const baseCamZ = isPortrait ? 21.8 : 11.4;
+    const baseCamY = isPortrait ? 3.8 : 3.05;
+
+    const camera = new THREE.PerspectiveCamera(isPortrait ? 48 : 42, width / height, 0.1, 80);
+    camera.position.set(0, baseCamY, baseCamZ);
     camera.lookAt(0, 0.72, 0);
 
     // Warm/Cool Architectural Lighting Rig
@@ -434,7 +438,7 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
     let renderDirty = false;
     let completed = false;
 
-    const targetCamPos = new THREE.Vector3(0, 3.05, 11.4);
+    const targetCamPos = new THREE.Vector3(0, baseCamY, baseCamZ);
     const targetLookAt = new THREE.Vector3(0, 0.72, 0);
     const currentLookAt = new THREE.Vector3(0, 0.72, 0);
 
@@ -469,7 +473,7 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
         rightDoorPivot.rotation.y = THREE.MathUtils.damp(rightDoorPivot.rotation.y, Math.PI * 0.56, 4.8, dt);
         hearthLight.intensity = THREE.MathUtils.damp(hearthLight.intensity, 4.4, 4, dt);
 
-        targetCamPos.set(0, 1.95, 11.4 - openProgress * 7.6);
+        targetCamPos.set(0, 1.95, baseCamZ - openProgress * (baseCamZ - 3.8));
         targetLookAt.set(0, 1.25, -0.5);
         camera.position.x = THREE.MathUtils.damp(camera.position.x, targetCamPos.x, 4.2, dt);
         camera.position.y = THREE.MathUtils.damp(camera.position.y, targetCamPos.y, 4.2, dt);
@@ -491,7 +495,7 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
         );
         camera.position.y = THREE.MathUtils.damp(
           camera.position.y,
-          3.05 + pointerY * 0.35,
+          baseCamY + pointerY * 0.35,
           3.2,
           dt,
         );
@@ -583,7 +587,13 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
       if (!container || isDisposed) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
+      const portrait = w / Math.max(h, 1) < 0.85;
+      camera.fov = portrait ? 48 : 42;
       camera.aspect = w / h;
+      if (!openingActive) {
+        camera.position.z = portrait ? 21.8 : 11.4;
+        camera.position.y = portrait ? 3.8 : 3.05;
+      }
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       if (isSoftwareGl) {
@@ -646,7 +656,7 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
   return (
     <div
       data-testid="intro-stage"
-      className="relative min-h-screen w-full overflow-hidden bg-[#101012] text-[#FAF8F4] flex flex-col justify-between"
+      className="relative min-h-dvh w-full overflow-hidden bg-[#101012] text-[#FAF8F4] flex flex-col justify-between"
     >
       {/* Dedicated WebGL Mount Container */}
       {!webglUnavailable ? (
@@ -658,7 +668,7 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
         />
       ) : (
         /* Graceful architectural 2D fallback when WebGL is disabled or reduced-motion is on */
-        <div className="absolute inset-0 flex items-center justify-center bg-[#101012] architectural-grid">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#101012] architectural-grid px-6">
           <svg
             viewBox="0 0 600 400"
             className="w-full max-w-2xl opacity-50"
@@ -677,28 +687,28 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
       )}
 
       {/* Top Overlay Header */}
-      <header className="relative z-10 flex items-center justify-between px-6 sm:px-10 py-6 pointer-events-none">
-        <div className="flex items-center gap-5 pointer-events-auto">
+      <header className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-10 pt-[max(1rem,env(safe-area-inset-top))] pb-4 sm:py-6 pointer-events-none">
+        <div className="flex items-center gap-2.5 sm:gap-5 pointer-events-auto min-w-0">
           <ByhLogo variant="dark-surface" size="sm" />
-          <span aria-hidden="true" className="h-6 w-px bg-white/20" />
+          <span aria-hidden="true" className="h-5 sm:h-6 w-px bg-white/20 shrink-0" />
           <RexMediaLogo variant="dark-surface" size="sm" />
         </div>
 
-        <div className="flex items-center gap-3 pointer-events-auto">
+        <div className="flex items-center gap-2 sm:gap-3 pointer-events-auto shrink-0">
           <button
             type="button"
             onClick={() => setSoundEnabled((prev) => !prev)}
             aria-label={soundEnabled ? 'Mute architectural audio' : 'Enable architectural audio'}
-            className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-[#18181B] px-3 py-2 text-xs font-medium text-[#FAF8F4] hover:border-[#C8942B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[38px] items-center justify-center gap-2 rounded-md border border-white/15 bg-[#18181B]/95 px-2.5 sm:px-3 py-2 text-xs font-medium text-[#FAF8F4] hover:border-[#C8942B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-[#DFB55B]" /> : <VolumeX className="h-3.5 w-3.5 text-white/60" />}
-            <span>{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
+            <span className="hidden sm:inline">{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
           </button>
 
           <button
             type="button"
             onClick={onComplete}
-            className="inline-flex items-center rounded-md border border-white/20 bg-[#18181B] px-4 py-2 text-xs font-medium text-[#FAF8F4] hover:border-[#C8942B] hover:text-[#DFB55B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[38px] items-center rounded-md border border-white/20 bg-[#18181B]/95 px-3 sm:px-4 py-2 text-xs font-medium text-[#FAF8F4] hover:border-[#C8942B] hover:text-[#DFB55B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Skip Intro
           </button>
@@ -706,17 +716,17 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
       </header>
 
       {/* Bottom Interactive Prompt Dock */}
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-6 pb-5 pointer-events-none">
-        <div className="rounded-lg border border-white/15 bg-[#141416]/95 px-5 py-4 sm:px-7 sm:py-5 pointer-events-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-4 sm:px-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6 pointer-events-none">
+        <div className="rounded-lg border border-white/15 bg-[#141416]/95 px-4 py-4 sm:px-7 sm:py-5 pointer-events-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <p className="text-[11px] tracking-wide text-[#DFB55B]">
               Commercial Growth Proposal · Karachi, Pakistan
             </p>
-            <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#FAF8F4] text-balance">
+            <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#FAF8F4] text-balance leading-snug">
               Build Your Home World: Four Material Divisions, One Digital Standard
             </h1>
             <p className="text-xs text-[#C9C3B8]">
-              Wood · Metal · Fibreglass · Glass · Click the pavilion or press Enter to step inside.
+              Wood · Metal · Fibreglass · Glass · Tap the pavilion to step inside.
             </p>
           </div>
 
@@ -724,7 +734,7 @@ export function DreamSpaceIntro({ onComplete }: DreamSpaceIntroProps) {
             type="button"
             onClick={handleEnterSpace}
             disabled={isOpening}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#C8942B] px-5 py-2.5 text-sm font-semibold text-[#141414] hover:bg-[#DFB55B] disabled:opacity-70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#C8942B] px-5 py-2.5 text-sm font-semibold text-[#141414] hover:bg-[#DFB55B] disabled:opacity-70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>{isOpening ? 'Opening Pavilion...' : 'Enter the Dream Space'}</span>
             <ArrowRight className="h-4 w-4" />

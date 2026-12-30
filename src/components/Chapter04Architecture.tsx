@@ -51,20 +51,20 @@ export function Chapter04Architecture() {
   return (
     <section
       id="architecture"
-      className="border-b border-white/10 bg-[#131317] py-16 sm:py-24 text-[#F3EFE6]"
+      className="border-b border-white/10 bg-[#131317] py-12 sm:py-24 print-break-before text-[#F3EFE6]"
     >
-      <div className="mx-auto max-w-6xl px-6 space-y-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-8 sm:space-y-10 print:space-y-3.5">
         {/* Chapter Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-medium tracking-wide text-[#DFB55B]">
+          <div className="max-w-2xl space-y-2.5 sm:space-y-3 print:space-y-1.5">
+            <p className="text-xs print:text-[9px] font-medium tracking-wide text-[#DFB55B]">
               Chapter 04 · The Eight Layer Growth Architecture
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FAF8F4] text-balance">
+            <h2 className="font-display text-2xl sm:text-4xl print:text-[1.7rem] print:leading-tight font-semibold text-[#FAF8F4] text-balance">
               An Interactive Blueprint Connecting Four Craft Divisions to Qualified Revenue
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#C9C3B8]">
-              Select any station in the architectural floorplan or filter by commercial function to inspect how creative production, search discovery, and enquiry conversion reinforce one another.
+            <p className="text-sm sm:text-base print:text-[8.8px] leading-relaxed print:leading-snug text-[#C9C3B8]">
+              Eight coordinated growth stations connecting creative production, local search discovery, and enquiry conversion across Wood, Metal, Fibreglass, and Glass.
             </p>
           </div>
 
@@ -97,7 +97,7 @@ export function Chapter04Architecture() {
 
         {/* Category Filter Tabs */}
         <div
-          className="flex flex-wrap items-center gap-1.5 rounded-lg border border-white/10 bg-[#1E1E20] p-1.5 no-print"
+          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-lg border border-white/10 bg-[#1E1E20] p-1.5 no-print"
           role="group"
           aria-label="Filter growth layers by function"
         >
@@ -108,7 +108,7 @@ export function Chapter04Architecture() {
                 key={option.id}
                 type="button"
                 onClick={() => handleFilterChange(option.id)}
-                className={`rounded-md px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[38px] rounded-md px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'bg-[#C8942B] text-[#141414] font-semibold'
                     : 'text-[#C9C3B8] hover:text-[#FAF8F4]'
@@ -120,10 +120,47 @@ export function Chapter04Architecture() {
           })}
         </div>
 
-        {/* Main Interactive Stage: Blueprint Canvas (Left) + Live Specification Panel (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Interactive Architectural Blueprint Explorer */}
-          <div className="lg:col-span-7 rounded-lg border border-white/15 bg-[#0E0E10] p-5 sm:p-6 flex flex-col justify-between architectural-grid">
+        {/* Main Interactive Stage (screen only): Mobile Grid / Desktop Blueprint + Live Panel */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch print:hidden">
+          {/* Mobile Touch-Friendly Station Grid (replaces overlapping floating nodes on narrow screens) */}
+          <div className="md:hidden rounded-lg border border-white/15 bg-[#0E0E10] p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+              <span className="font-mono-nums text-xs text-[#DFB55B]">
+                {visibleLayers.length} Active Stations
+              </span>
+              <span className="text-[11px] text-[#C9C3B8]">Tap to inspect</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {GROWTH_LAYERS.map((layer) => {
+                const isVisible = visibleLayers.some((v) => v.id === layer.id);
+                const isSelected = layer.id === activeLayer.id;
+                return (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    onClick={() => setSelectedLayerId(layer.id)}
+                    className={`min-h-[54px] rounded-md border px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'border-[#DFB55B] bg-[#C8942B] text-[#141414]'
+                        : isVisible
+                        ? 'border-white/15 bg-[#18181B] text-[#FAF8F4]'
+                        : 'border-white/8 bg-[#141414]/60 text-white/35 opacity-55'
+                    }`}
+                  >
+                    <span className="block font-mono-nums text-[10px] leading-none opacity-80">
+                      Layer {layer.number}
+                    </span>
+                    <span className="mt-1 block text-xs font-semibold leading-snug">
+                      {layer.shortTitle}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Interactive Architectural Blueprint Explorer (tablet & desktop) */}
+          <div className="hidden md:flex lg:col-span-7 rounded-lg border border-white/15 bg-[#0E0E10] p-5 sm:p-6 flex-col justify-between architectural-grid">
             <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
               <span className="font-mono-nums text-xs text-[#DFB55B]">
                 B.Y.H Growth Blueprint · {visibleLayers.length} Active Stations
@@ -381,8 +418,8 @@ export function Chapter04Architecture() {
           </div>
         </div>
 
-        {/* Accessible Station Index Strip for Rapid Scanning & Print */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+        {/* Accessible Station Index Strip for Rapid Desktop Scanning */}
+        <div className="hidden md:grid grid-cols-4 lg:grid-cols-8 gap-2.5 print:hidden">
           {GROWTH_LAYERS.map((layer) => {
             const isSelected = layer.id === activeLayer.id;
             return (
@@ -408,6 +445,45 @@ export function Chapter04Architecture() {
               </button>
             );
           })}
+        </div>
+
+        {/* Print-only Full 8-Layer Architecture Specification Grid (symmetrical 2x4 on 1 page) */}
+        <div className="hidden print:grid print:grid-cols-2 print:gap-2.5">
+          {GROWTH_LAYERS.map((layer) => (
+            <article
+              key={layer.id}
+              className="rounded-lg border border-white/12 bg-[#16161B] p-2.5 space-y-1 print-avoid-break"
+            >
+              <div className="border-b border-white/10 pb-1">
+                <p className="font-mono-nums text-[7.5px] font-semibold text-[#DFB55B]">
+                  Layer {layer.number} · {layer.categoryLabel}
+                </p>
+                <h3 className="font-display text-sm font-semibold text-[#F3EFE6] leading-tight">
+                  {layer.name}
+                </h3>
+              </div>
+              <p className="text-[7.5px] leading-snug text-[#B5AFA4]">
+                <span className="font-semibold text-[#F3EFE6]">Problem: </span>
+                {layer.problemSolved}
+              </p>
+              <p className="text-[7.5px] leading-snug text-[#F3EFE6]">
+                <span className="font-semibold text-[#DFB55B]">Strategy: </span>
+                {layer.executionStrategy}
+              </p>
+              <ul className="space-y-0.5 text-[7.2px] leading-tight text-[#B5AFA4]">
+                {layer.monthlyActivities.map((act) => (
+                  <li key={act} className="flex gap-1">
+                    <span aria-hidden="true" className="text-[#DFB55B]">·</span>
+                    <span>{act}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="border-t border-white/10 pt-1 text-[7.2px] leading-tight text-[#B5AFA4]">
+                <span className="font-semibold text-[#DFB55B]">KPIs: </span>
+                {layer.measurementIndicators.join(' · ')}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

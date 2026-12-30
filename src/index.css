@@ -20,11 +20,16 @@
   scroll-behavior: smooth;
 }
 
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: #0D0D10;
   color: #F3EFE6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .font-display {
@@ -42,6 +47,15 @@ body {
 
 .text-balance {
   text-wrap: balance;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .architectural-grid {
@@ -62,32 +76,203 @@ body {
   }
 }
 
-/* Print / Executive PDF styling: crisp high-contrast ink on white paper */
+/* Print / Executive PDF styling: crisp antique-gold & obsidian monograph on A4 white paper */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 14mm 14mm 16mm 14mm;
+    margin: 12mm 12mm 15mm 12mm;
+    @bottom-left {
+      content: "B.Y.H World · Commercial Growth Proposal · Rex Media";
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 7.5pt;
+      color: #6B655B;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.5pt;
+      color: #6B655B;
+    }
   }
+
   :root {
-    color-scheme: light;
+    color-scheme: light !important;
   }
-  body {
-    background: #ffffff !important;
-    color: #141414 !important;
+
+  html,
+  body,
+  main,
+  #root,
+  #root > div {
+    background: #FFFFFF !important;
+    color: #141416 !important;
+    overflow: visible !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
-  .no-print {
+
+  .no-print,
+  header,
+  canvas {
     display: none !important;
   }
+
   .print-break-before {
-    break-before: page;
+    break-before: page !important;
+    page-break-before: always !important;
   }
+
   .print-avoid-break {
-    break-inside: avoid;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
-  section {
-    background: #ffffff !important;
-    color: #141414 !important;
-    padding-top: 1.5rem !important;
-    padding-bottom: 1.5rem !important;
+
+  h1, h2, h3, h4 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    color: #141416 !important;
+  }
+
+  /* Reset section shells cleanly (higher specificity than card bg overrides) */
+  main section,
+  main > section,
+  section,
+  footer {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #141416 !important;
+    border-color: #DED7C9 !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+    margin: 0 !important;
+  }
+
+  section > div,
+  footer > div {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Eliminate dark backgrounds on interior cards, panels, tables & cells */
+  section [class*="bg-[#0D0D10]"],
+  section [class*="bg-[#0E0E10]"],
+  section [class*="bg-[#131317]"],
+  section [class*="bg-[#141414]"],
+  section [class*="bg-[#151519]"],
+  section [class*="bg-[#16161B]"],
+  section [class*="bg-[#17171C]"],
+  section [class*="bg-[#18181E]"],
+  section [class*="bg-[#19181D]"],
+  section [class*="bg-[#1B1B20]"],
+  section [class*="bg-[#1B1B22]"],
+  section [class*="bg-[#1D1D24]"],
+  section [class*="bg-[#1E1E20]"],
+  section [class*="bg-[#1F1D18]"] {
+    background-color: #F8F6F1 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Keep nested white paper clarity inside framed panels */
+  section [class*="bg-[#0D0D10]"] [class*="bg-[#16161B]"],
+  section [class*="bg-[#151519]"] [class*="bg-[#1B1B20]"],
+  section [class*="bg-[#151519]"] [class*="bg-[#1B1B22]"],
+  section [class*="bg-[#151519]"] [class*="bg-[#0D0D10]"],
+  section [class*="bg-[#151519]"] [class*="bg-[#16161B]"] {
+    background-color: #FFFFFF !important;
+  }
+
+  /* Accent callout blocks in champagne tint */
+  section .print-accent-panel,
+  section [class*="bg-[#1F1D18]"],
+  section [class*="bg-[#19181D]"] {
+    background-color: #F6F1E4 !important;
+    border-color: #C8942B !important;
+  }
+
+  /* High-contrast readable inks on white / alabaster */
+  [class*="text-[#F3EFE6]"],
+  [class*="text-[#FAF8F4]"],
+  [class*="text-[#F3EFE6]/90"],
+  [class*="text-[#FAF8F4]/90"] {
+    color: #141416 !important;
+  }
+
+  [class*="text-[#B5AFA4]"],
+  [class*="text-[#C9C3B8]"] {
+    color: #46423B !important;
+  }
+
+  [class*="text-[#DFB55B]"],
+  [class*="text-[#C8942B]"],
+  [class*="text-[#DFB55B]/90"],
+  [class*="text-[#DFB55B]/85"] {
+    color: #8A5F0F !important;
+  }
+
+  /* Clean warm architectural hairlines instead of white/alpha borders */
+  [class*="border-white/"] {
+    border-color: #DDD6C8 !important;
+  }
+
+  [class*="border-[#C8942B]"] {
+    border-color: #B88622 !important;
+  }
+
+  [class*="divide-white/"] > :not(:first-child) {
+    border-color: #DDD6C8 !important;
+  }
+
+  /* Prevent table clipping and refine table typography */
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 8.5pt !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  th {
+    background-color: #EFECE3 !important;
+    color: #141416 !important;
+    border-bottom: 1.5px solid #B88622 !important;
+  }
+
+  td, th {
+    padding: 0.3rem 0.45rem !important;
+    border-color: #DDD6C8 !important;
+  }
+
+  /* Clean links */
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Ensure swatch dots keep their real material tones in print */
+  [style*="background-color"] {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Avoid extra shadow/border box nesting for contact links in Ch08 */
+  .print-flat-card {
+    background-color: #F8F6F1 !important;
+    border: 1px solid #DDD6C8 !important;
   }
 }
