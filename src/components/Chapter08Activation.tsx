@@ -1,19 +1,16 @@
 import { Download, Mail, MessageSquare, Phone, RotateCcw } from 'lucide-react';
 import { AGENCY_CONFIG, CLIENT_PROFILE } from '../data/byhProposalData';
 import { DualBrandLockup } from './BrandLockup';
-import { ScratchOffReveal } from './ScratchOffReveal';
 
 interface Chapter08ActivationProps {
   onDownloadPdf: () => void;
   onOpenConsult: () => void;
-  onClaimAllocation: () => void;
   onReplayIntro: () => void;
 }
 
 export function Chapter08Activation({
   onDownloadPdf,
   onOpenConsult,
-  onClaimAllocation,
   onReplayIntro,
 }: Chapter08ActivationProps) {
   return (
@@ -29,10 +26,10 @@ export function Chapter08Activation({
                 Chapter 08 · Executive Summary & Partnership Activation
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#FAF8F4] text-balance">
-                Ready to Build B.Y.H World’s Digital Showroom and Inbound Growth System
+                Ready to Build B.Y.H World’s Brand Authority and Inbound Growth System
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-[#C9C3B8]">
-                Download the formatted executive proposal PDF for internal leadership review, or schedule a scope alignment session directly with Rex Media to confirm launch dates, shoot logistics, and website architecture for byhworld.com.
+                Download the formatted executive proposal PDF for internal leadership review, or schedule a scope alignment session directly with Rex Media to confirm launch dates, shoot logistics, and monthly execution priorities.
               </p>
             </div>
 
@@ -55,8 +52,6 @@ export function Chapter08Activation({
               </button>
             </div>
           </div>
-
-          <ScratchOffReveal onClaimAllocation={onClaimAllocation} />
 
           {/* Direct Rex Media Contact Channels */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

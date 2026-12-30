@@ -16,7 +16,7 @@ export function Chapter02Audit() {
             Chapter 02 · Brand Audit & Growth Opportunities
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#F3EFE6] text-balance">
-            Protecting What B.Y.H World Has Built While Closing the Digital Showroom Gap
+            Protecting What B.Y.H World Has Built While Closing the Digital Discovery Gap
           </h2>
           <p className="text-base leading-relaxed text-[#B5AFA4]">
             Every observation below distinguishes verified public evidence from items flagged for confirmation during technical onboarding. No follower counts, revenue figures, or internal metrics are assumed.

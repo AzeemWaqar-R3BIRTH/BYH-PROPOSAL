@@ -1,19 +1,19 @@
 const DISCOVERY_JOURNEY = [
   {
     step: '01',
-    stage: 'Intent & Search Discovery',
-    channels: 'Google Search · Google Maps · AI Answer Engines (GEO/AIO)',
+    stage: 'Intent & Local Search Discovery',
+    channels: 'Google Search · Google Maps · AI Answer Engines',
     whatChanges:
-      'Structure byhworld.com with clear schema markup, Karachi service geography, and division level pages for bespoke wood furniture, architectural metalwork, sculpted fibreglass, and structural glass.',
+      'Build verified Google Business Profile authority, accurate Karachi service geography, and consistent business details highlighting bespoke wood furniture, architectural metalwork, sculpted fibreglass, and structural glass.',
     outcome:
       'Qualified homeowners and architects searching Karachi interior fabrication find B.Y.H World alongside accurate material capabilities.',
   },
   {
     step: '02',
-    stage: 'Digital Showroom Validation',
-    channels: 'byhworld.com Multi Division Galleries · @byhworld',
+    stage: 'Social Showcase Validation',
+    channels: '@byhworld Instagram · Curated Division Lookbooks',
     whatChanges:
-      'Replace the current placeholder domain state with dedicated division showcases, project specifications, and workshop craft documentation.',
+      'Organize @byhworld with dedicated Story Highlights, pinned project showcases, and shareable mobile PDF lookbooks covering every material division and workshop craft process.',
     outcome:
       'Builds prior confidence so prospects arrive already convinced of B.Y.H World’s four material engineering standard.',
   },
@@ -29,7 +29,7 @@ const DISCOVERY_JOURNEY = [
   {
     step: '04',
     stage: 'Guided WhatsApp & Consultation Qualification',
-    channels: 'Interactive Scope Form · WhatsApp Business Concierge',
+    channels: 'Instagram DM Routing · WhatsApp Business Concierge',
     whatChanges:
       'Capture space type (Villa, Apartment, Commercial), required divisions (Wood, Metal, Fibreglass, Glass), and timeline before scheduling a site visit.',
     outcome:
@@ -49,14 +49,14 @@ export function Chapter05Discovery() {
             Chapter 05 · Digital Discovery & Conversion Infrastructure
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#F3EFE6] text-balance">
-            Turning byhworld.com and Local Search Into a Qualified Consultation Funnel
+            Turning Instagram, Google Maps, and WhatsApp Into a Qualified Consultation Funnel
           </h2>
           <p className="text-base leading-relaxed text-[#B5AFA4]">
-            Rather than promising artificial search rankings, Rex Media builds the verifiable technical foundation across clean site architecture, local business signals, and structured WhatsApp qualification that search engines and discerning buyers reward.
+            Rather than promising artificial search rankings, Rex Media builds the verifiable foundation across organized social showcases, local business signals, and structured WhatsApp qualification that search platforms and discerning buyers reward.
           </p>
         </div>
 
-        {/* 4-Stage Customer Journey Grid */}
+        {/* Four Stage Customer Journey Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {DISCOVERY_JOURNEY.map((item) => (
             <article
@@ -88,7 +88,7 @@ export function Chapter05Discovery() {
           ))}
         </div>
 
-        {/* Technical & Conversion Foundations */}
+        {/* Conversion Foundations */}
         <div className="rounded-lg border border-white/12 bg-[#151519] p-6 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="space-y-2">
@@ -99,17 +99,17 @@ export function Chapter05Discovery() {
                 Three Pillars of Inquiry Capture
               </h3>
               <p className="text-sm leading-relaxed text-[#B5AFA4]">
-                Every visit from Instagram, Meta Ads, or Google Search is routed toward measurable project scoping.
+                Every visit from Instagram, Meta Ads, or Google Maps is routed toward measurable project scoping.
               </p>
             </div>
 
             <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div className="rounded-md border border-white/10 bg-[#1B1B20] p-4 space-y-2">
                 <h4 className="text-sm font-semibold text-[#F3EFE6]">
-                  Division Landing Pages
+                  Division PDF Lookbooks
                 </h4>
                 <p className="text-xs leading-relaxed text-[#B5AFA4]">
-                  Separate URLs for Wood, Metal, Fibreglass, and Glass allow ad traffic and Google searches to land directly on relevant craft examples.
+                  Curated mobile lookbooks for Wood, Metal, Fibreglass, and Glass let prospects review relevant craftsmanship directly from Instagram or WhatsApp.
                 </p>
               </div>
 
@@ -118,16 +118,16 @@ export function Chapter05Discovery() {
                   WhatsApp Context Prefill
                 </h4>
                 <p className="text-xs leading-relaxed text-[#B5AFA4]">
-                  Website enquiry buttons pass selected division, property zone, and scope summary directly into WhatsApp so teams respond faster.
+                  Meta ad and profile links pass selected division, property zone, and scope summary directly into WhatsApp so teams respond faster.
                 </p>
               </div>
 
               <div className="rounded-md border border-white/10 bg-[#1B1B20] p-4 space-y-2">
                 <h4 className="text-sm font-semibold text-[#F3EFE6]">
-                  AI & Entity Clarity (GEO)
+                  Local Citation Clarity
                 </h4>
                 <p className="text-xs leading-relaxed text-[#B5AFA4]">
-                  Structured Schema business, service, and FAQ data helps AI assistants accurately cite B.Y.H World’s capabilities in Karachi.
+                  Consistent business name, address, hours, and verified reviews help Google Maps and AI assistants accurately reference B.Y.H World in Karachi.
                 </p>
               </div>
             </div>

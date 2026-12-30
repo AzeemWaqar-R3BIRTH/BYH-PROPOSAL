@@ -13,9 +13,9 @@ interface ConsultationModalProps {
 }
 
 const SCOPE_OPTIONS = [
-  'Full 6 Month Growth Retainer + byhworld.com Showroom',
-  'Core 8 Layer Monthly Growth Retainer',
-  'Digital Showroom Build + 4 Division Production',
+  'Full 6 Month Growth Retainer (PKR 350,000)',
+  'Four Division Content & Production Engine',
+  'Social Media, Local SEO & Paid Lead Generation',
   'Trade & Architect B2B Positioning Program',
 ];
 
@@ -121,7 +121,7 @@ export function ConsultationModal({ isOpen, initialNotes = '', onClose }: Consul
                 type="text"
                 value={form.contact}
                 onChange={(e) => setForm({ ...form, contact: e.target.value })}
-                placeholder="+92 300 ... or name@byhworld.com"
+                placeholder="+92 300 ... or your@email.com"
                 className="w-full rounded-md border border-white/15 bg-[#0D0D10] px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder:text-[#7A756D] focus:border-[#C8942B] focus:outline-none"
               />
               {errors.contact && (

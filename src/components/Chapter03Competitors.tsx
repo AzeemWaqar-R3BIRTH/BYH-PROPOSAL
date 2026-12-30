@@ -146,7 +146,7 @@ export function Chapter03Competitors() {
             <thead>
               <tr className="border-b border-white/12 bg-[#1D1D24] text-xs font-semibold text-[#F3EFE6]">
                 <th className="py-3.5 px-4">Competitor / Benchmark</th>
-                <th className="py-3.5 px-4">Website & Catalogue</th>
+                <th className="py-3.5 px-4">Digital Presence & Catalogue</th>
                 <th className="py-3.5 px-4">Reels & Video</th>
                 <th className="py-3.5 px-4">Local Search Discovery</th>
                 <th className="py-3.5 px-4">Multi Material Fabrication</th>
@@ -159,7 +159,7 @@ export function Chapter03Competitors() {
                     {comp.name}
                   </td>
                   <td className="py-3.5 px-4 text-[#B5AFA4]">
-                    {comp.digitalMaturity.websiteCatalog}
+                    {comp.digitalMaturity.digitalCatalog}
                   </td>
                   <td className="py-3.5 px-4 text-[#B5AFA4]">
                     {comp.digitalMaturity.reelsAndVideo}
@@ -177,7 +177,7 @@ export function Chapter03Competitors() {
                   B.Y.H World (Target State)
                 </td>
                 <td className="py-3.5 px-4">
-                  4 Division Digital Showroom
+                  4 Division Social, Maps & Trade Showcase
                 </td>
                 <td className="py-3.5 px-4">
                   Workshop Craft + Space Reveals

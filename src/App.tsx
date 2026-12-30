@@ -74,11 +74,6 @@ export default function App() {
         <Chapter08Activation
           onDownloadPdf={handleDownloadPdf}
           onOpenConsult={() => handleOpenConsult('')}
-          onClaimAllocation={() =>
-            handleOpenConsult(
-              'Claiming BYHLAUNCH complimentary first Karachi workshop & finished space production shoot allocation.',
-            )
-          }
           onReplayIntro={handleReplayIntro}
         />
       </main>

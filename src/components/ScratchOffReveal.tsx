@@ -1,4 +1,4 @@
-import { Sparkles, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   calculateScratchedRatio,
@@ -6,10 +6,16 @@ import {
 } from '../utils/proposalLogic';
 
 interface ScratchOffRevealProps {
-  onClaimAllocation: () => void;
+  formattedAmount: string;
+  currency: string;
+  onConfirmRetainer: () => void;
 }
 
-export function ScratchOffReveal({ onClaimAllocation }: ScratchOffRevealProps) {
+export function ScratchOffReveal({
+  formattedAmount,
+  currency,
+  onConfirmRetainer,
+}: ScratchOffRevealProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isDrawingRef = useRef(false);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
@@ -22,7 +28,7 @@ export function ScratchOffReveal({ onClaimAllocation }: ScratchOffRevealProps) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    const width = Math.max(300, Math.floor(rect.width || 640));
+    const width = Math.max(280, Math.floor(rect.width || 440));
     const height = Math.max(220, Math.floor(rect.height || 260));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -35,7 +41,6 @@ export function ScratchOffReveal({ onClaimAllocation }: ScratchOffRevealProps) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
 
-    // Brushed metallic gold foil gradient matching B.Y.H World gold finish
     const grad = ctx.createLinearGradient(0, 0, width, height);
     grad.addColorStop(0, '#8D6114');
     grad.addColorStop(0.28, '#D7A844');
@@ -45,7 +50,6 @@ export function ScratchOffReveal({ onClaimAllocation }: ScratchOffRevealProps) {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle brushed metal directional grain lines
     ctx.save();
     ctx.strokeStyle = 'rgba(255, 248, 224, 0.14)';
     ctx.lineWidth = 1;
@@ -57,25 +61,23 @@ export function ScratchOffReveal({ onClaimAllocation }: ScratchOffRevealProps) {
     }
     ctx.restore();
 
-    // Inner architectural hairline frame
     ctx.strokeStyle = 'rgba(20, 18, 14, 0.35)';
     ctx.lineWidth = 1.5;
     ctx.strokeRect(14, 14, width - 28, height - 28);
 
-    // Engraved dark ink seal copy on the foil surface
     ctx.fillStyle = '#15120D';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
     ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('B.Y.H WORLD  ·  REX MEDIA', width / 2, height / 2 - 24);
+    ctx.fillText('B.Y.H WORLD  ·  REX MEDIA', width / 2, height / 2 - 26);
 
     ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Scratch Gold Foil to Reveal Launch Privilege', width / 2, height / 2 + 4);
+    ctx.fillText('Scratch to Reveal Monthly Retainer', width / 2, height / 2 + 2);
 
     ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = 'rgba(21, 18, 13, 0.78)';
-    ctx.fillText('Drag across this metallic seal with mouse or touch', width / 2, height / 2 + 32);
+    ctx.fillText('Drag across this metallic seal with mouse or touch', width / 2, height / 2 + 30);
   }, []);
 
   useEffect(() => {
@@ -164,81 +166,65 @@ export function ScratchOffReveal({ onClaimAllocation }: ScratchOffRevealProps) {
     <div
       data-testid="scratch-reveal-card"
       data-revealed={revealed ? 'true' : 'false'}
-      className="rounded-lg border border-[#C8942B]/40 bg-[#18181D] p-6 sm:p-8 space-y-5"
+      className="flex flex-col justify-between space-y-5 rounded-lg border border-[#C8942B]/35 bg-[#0D0D10] p-6 sm:p-8 text-[#F3EFE6]"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-1">
-          <p className="text-xs font-medium tracking-wide text-[#DFB55B]">
-            Private Client Allocation
+      <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <p className="text-xs font-medium text-[#DFB55B]">
+            Monthly Investment ({currency})
           </p>
-          <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#F3EFE6]">
-            Founding Partnership Privilege
-          </h3>
+          <h4 className="mt-1 font-display text-2xl font-semibold text-[#F3EFE6]">
+            Total Monthly Retainer
+          </h4>
         </div>
 
-        <div className="flex items-center gap-3 no-print">
+        <div className="flex items-center gap-2 no-print">
           {!revealed ? (
             <>
               <span className="font-mono-nums text-xs text-[#B5AFA4]">
-                {scratchPercent}% cleared
+                {scratchPercent}%
               </span>
               <button
                 type="button"
                 onClick={() => setRevealed(true)}
-                className="rounded-md border border-white/20 bg-[#121216] px-3.5 py-2 text-xs font-medium text-[#F3EFE6] hover:border-[#C8942B] transition-colors cursor-pointer"
+                className="rounded-md border border-white/20 bg-[#17171C] px-3 py-1.5 text-xs font-medium text-[#F3EFE6] hover:border-[#C8942B] transition-colors whitespace-nowrap cursor-pointer"
               >
-                Reveal Privilege
+                Reveal
               </button>
             </>
           ) : (
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-[#121216] px-3.5 py-2 text-xs font-medium text-[#B5AFA4] hover:border-[#C8942B] hover:text-[#F3EFE6] transition-colors cursor-pointer"
+              aria-label="Reset scratch card foil"
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-[#17171C] px-3 py-1.5 text-xs font-medium text-[#B5AFA4] hover:border-[#C8942B] hover:text-[#F3EFE6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3.5 w-3.5 shrink-0" />
               <span>Reset Foil</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Interactive Scratch Surface + Revealed Reward Layer */}
-      <div className="relative overflow-hidden rounded-lg border border-[#C8942B]/35 bg-[#0D0D10] min-h-[240px] sm:min-h-[250px] flex items-center">
-        {/* Revealed Content Layer */}
-        <div className="w-full p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#DFB55B]">
-              <Sparkles className="h-4 w-4" />
-              <span>Complimentary Launch Allocation Unlocked</span>
-            </div>
-            <h4 className="font-display text-2xl sm:text-3xl font-semibold text-[#F3EFE6]">
-              Complimentary First Karachi Workshop & Space Production Shoot
-            </h4>
-            <p className="text-sm leading-relaxed text-[#B5AFA4]">
-              Included at zero additional production fee when B.Y.H World confirms the 6 Month Growth Partnership within 14 days of proposal review. Covers a dedicated cinema and photography crew capturing Wood, Metal, Fibreglass, and Glass fabrication alongside finished interior walkthroughs.
-            </p>
-            <p className="font-mono-nums text-xs text-[#DFB55B]">
-              Allocation Reference: BYHLAUNCH · Valid for 14 Days
-            </p>
-          </div>
-
-          <div className="shrink-0 no-print">
-            <button
-              type="button"
-              onClick={onClaimAllocation}
-              className="inline-flex items-center justify-center rounded-md bg-[#C8942B] px-5 py-3 text-sm font-semibold text-[#111114] hover:bg-[#DFB55B] transition-colors whitespace-nowrap cursor-pointer"
-            >
-              Claim Launch Shoot Allocation
-            </button>
-          </div>
+      {/* Scratch Surface + Revealed Monthly Retainer */}
+      <div className="relative overflow-hidden rounded-lg border border-[#C8942B]/35 bg-[#16161B] min-h-[210px] flex items-center justify-center">
+        <div className="w-full px-6 py-8 text-center space-y-3 select-none">
+          <p className="text-xs font-medium uppercase tracking-widest text-[#DFB55B]">
+            All 8 Core Services Included
+          </p>
+          <p className="font-mono-nums text-4xl sm:text-5xl font-semibold tracking-tight text-[#F3EFE6]">
+            {formattedAmount}
+          </p>
+          <p className="text-sm text-[#B5AFA4]">per month</p>
+          <p className="pt-2 text-xs text-[#B5AFA4]">
+            Paid media advertising spend is separate and billed directly to ad platforms.
+          </p>
         </div>
 
-        {/* Interactive Gold Foil Scratch Overlay */}
         <canvas
           ref={canvasRef}
           data-testid="scratch-canvas"
-          aria-label="Scratch gold foil card to reveal complimentary launch production shoot"
+          aria-label="Scratch gold foil card to reveal total monthly retainer"
           onPointerDown={(e) => {
             if (revealed) return;
             isDrawingRef.current = true;
@@ -265,6 +251,19 @@ export function ScratchOffReveal({ onClaimAllocation }: ScratchOffRevealProps) {
             revealed ? 'opacity-0 pointer-events-none' : 'opacity-100 cursor-crosshair'
           }`}
         />
+      </div>
+
+      <div className="space-y-3 no-print">
+        <button
+          type="button"
+          onClick={onConfirmRetainer}
+          className="w-full rounded-md bg-[#C8942B] px-5 py-3 text-sm font-semibold text-[#111114] hover:bg-[#DFB55B] transition-colors cursor-pointer"
+        >
+          Confirm Scope & Book Strategy Call
+        </button>
+        <p className="text-[11px] leading-relaxed text-[#B5AFA4]">
+          Commercial terms: 6 month initial growth horizon · Advertising budget billed separately.
+        </p>
       </div>
     </div>
   );

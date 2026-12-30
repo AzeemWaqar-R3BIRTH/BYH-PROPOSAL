@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ADD_ON_OPTIONS, GROWTH_LAYERS } from '../data/byhProposalData';
+import { GROWTH_LAYERS, INCLUDED_SERVICES } from '../data/byhProposalData';
 import {
-  BASE_RETAINER_PKR_RANGE,
+  MONTHLY_RETAINER_PKR,
   SCRATCH_UNLOCK_THRESHOLD,
-  calculateInvestmentEstimate,
   calculateScratchedRatio,
+  convertPkrAmount,
   filterGrowthLayers,
+  formatCurrencyAmount,
   getAdjacentLayerId,
   shouldUnlockScratchCard,
   validateConsultationForm,
@@ -27,26 +28,12 @@ test('getAdjacentLayerId wraps cleanly in both directions', () => {
   assert.equal(getAdjacentLayerId(GROWTH_LAYERS, firstId, 'next'), GROWTH_LAYERS[1].id);
 });
 
-test('calculateInvestmentEstimate separates monthly retainer from one time add ons and converts currencies', () => {
-  const baseOnly = calculateInvestmentEstimate(
-    BASE_RETAINER_PKR_RANGE,
-    ADD_ON_OPTIONS,
-    [],
-    'PKR',
-  );
-  assert.equal(baseOnly.monthlyFormatted, 'PKR 240,000 to 340,000');
-  assert.equal(baseOnly.oneTimeFormatted, null);
-  assert.equal(baseOnly.selectedCount, 0);
-
-  const withWebsiteAndShoot = calculateInvestmentEstimate(
-    BASE_RETAINER_PKR_RANGE,
-    ADD_ON_OPTIONS,
-    ['showroom-web', 'shoot-day'],
-    'USD',
-  );
-  assert.equal(withWebsiteAndShoot.selectedCount, 2);
-  assert.ok(withWebsiteAndShoot.monthlyFormatted.startsWith('USD '));
-  assert.ok(withWebsiteAndShoot.oneTimeFormatted?.startsWith('USD '));
+test('monthly retainer formats exact PKR 350,000 and converts currencies cleanly', () => {
+  assert.equal(MONTHLY_RETAINER_PKR, 350000);
+  assert.equal(formatCurrencyAmount(MONTHLY_RETAINER_PKR, 'PKR'), 'PKR 350,000');
+  assert.ok(formatCurrencyAmount(MONTHLY_RETAINER_PKR, 'USD').startsWith('USD '));
+  assert.ok(convertPkrAmount(MONTHLY_RETAINER_PKR, 'AED') > 0);
+  assert.equal(INCLUDED_SERVICES.length, 8);
 });
 
 test('validateConsultationForm rejects empty or malformed fields and accepts valid WhatsApp or email', () => {
@@ -63,7 +50,7 @@ test('validateConsultationForm rejects empty or malformed fields and accepts val
 
   const validEmail = validateConsultationForm({
     fullName: 'Azeem',
-    contact: 'founder@byhworld.com',
+    contact: 'founder@company.com',
     projectScope: 'Full 6 Month Growth Retainer',
     notes: 'Interested in Wood and Glass division showcase',
   });
@@ -72,7 +59,7 @@ test('validateConsultationForm rejects empty or malformed fields and accepts val
   const validPhone = validateConsultationForm({
     fullName: 'B.Y.H Leadership',
     contact: '+92 300 123 4567',
-    projectScope: 'Digital Showroom + Production',
+    projectScope: 'Social Showcase + Production',
     notes: '',
   });
   assert.equal(validPhone.valid, true);

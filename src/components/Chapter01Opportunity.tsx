@@ -47,8 +47,7 @@ export function Chapter01Opportunity({
               </h1>
 
               <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-[#B5AFA4]">
-                B.Y.H World brings Wood, Metal, Fibreglass, and Glass fabrication together for bespoke residential and commercial spaces in Karachi. Yet online, prospects still encounter a minimal web footprint on{' '}
-                <span className="font-medium text-[#F3EFE6]">byhworld.com</span> and limited search discovery, allowing standardized retail showrooms to capture early buyer attention.
+                B.Y.H World brings Wood, Metal, Fibreglass, and Glass fabrication together for bespoke residential and commercial spaces in Karachi. Yet online, prospects still encounter limited local search discovery and an unstructured digital showcase, allowing standardized retail showrooms to capture early buyer attention.
               </p>
             </div>
 
@@ -112,9 +111,9 @@ export function Chapter01Opportunity({
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-white/8 pb-2">
-                  <dt className="text-[#B5AFA4]">Web Domain</dt>
+                  <dt className="text-[#B5AFA4]">Material Scope</dt>
                   <dd className="font-medium text-right text-[#F3EFE6]">
-                    byhworld.com (Updating)
+                    Wood, Metal, Fibreglass & Glass
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">

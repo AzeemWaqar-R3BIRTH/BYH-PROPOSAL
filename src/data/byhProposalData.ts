@@ -35,19 +35,11 @@ export interface CompetitorProfile {
   marketOpportunity: string;
   counterStrategy: string;
   digitalMaturity: {
-    websiteCatalog: string;
+    digitalCatalog: string;
     reelsAndVideo: string;
     localDiscovery: string;
     customFabrication: string;
   };
-}
-
-export interface AddOnOption {
-  id: string;
-  name: string;
-  cadence: 'One Time' | 'Monthly';
-  pkrRange: [number, number];
-  summary: string;
 }
 
 export const AGENCY_CONFIG = {
@@ -72,7 +64,6 @@ export const CLIENT_PROFILE = {
   country: 'Pakistan',
   targetMarket: 'Residential villas, apartments, and commercial interiors across DHA, Clifton, and greater Karachi',
   businessModel: 'B2C Turnkey Home Interiors & B2B Architectural/Commercial Fabrication',
-  website: 'https://byhworld.com',
   instagramHandle: '@byhworld',
   instagramUrl: 'https://www.instagram.com/byhworld/',
   logoPath: './assets/logos/byh-dark.png',
@@ -81,12 +72,23 @@ export const CLIENT_PROFILE = {
   engagementDuration: '6 Month Initial Growth Partnership (90 Day Foundation Sprint and Scale Phase)',
 } as const;
 
+export const INCLUDED_SERVICES: string[] = [
+  'Brand Strategy and Positioning',
+  'Creative Direction',
+  'Photography and Videography',
+  'Social Media Management',
+  'Content Strategy and Production',
+  'Performance Marketing and Paid Advertising',
+  'Local SEO and Google Business Profile Management',
+  'WhatsApp Enquiry Funnel and Commercial Reporting',
+];
+
 export const MATERIAL_DIVISIONS: MaterialDivision[] = [
   {
     id: 'wood',
     name: 'Wood Division',
     craftFocus: 'Bespoke solid wood furniture, architectural panelling, custom cabinetry, and veneer joinery.',
-    digitalOpportunity: 'Showcase grain selection, joinery tolerances, and room by room timber transformations through macro reels and interactive lookbooks.',
+    digitalOpportunity: 'Showcase grain selection, joinery tolerances, and room by room timber transformations through macro reels and curated lookbooks.',
     materialTone: '#8C6239',
   },
   {
@@ -116,17 +118,17 @@ export const CHAPTER_01_CONSEQUENCES = [
   {
     title: 'High Value Prospects Default to National Showrooms',
     detail:
-      'When Karachi homeowners and architects search online for custom interiors, established brands with active digital catalogues capture early consideration before discovering B.Y.H World.',
+      'When Karachi homeowners and architects search online for custom interiors, established brands with active social showcases and local search profiles capture early consideration before discovering B.Y.H World.',
   },
   {
     title: 'Four Division Capability Stays Invisible',
     detail:
-      'Without a structured digital showroom, clients cannot immediately grasp how rare it is to commission Wood, Metal, Fibreglass, and Glass fabrication from one accountable partner.',
+      'Without organized division showcases on Instagram and shareable capability decks, clients cannot immediately grasp how rare it is to commission Wood, Metal, Fibreglass, and Glass fabrication from one accountable partner.',
   },
   {
-    title: 'Byhworld.com Leaves Search & AI Discovery Uncaptured',
+    title: 'Local Search & Maps Discovery Goes Uncaptured',
     detail:
-      'An underbuilt web presence prevents Google Search, Google Maps, and AI answer engines from matching B.Y.H World to high intent queries like custom furniture or interior fabrication in Karachi.',
+      'Without a verified Google Business Profile, consistent local citations, and indexed client reviews, Google Maps and AI answer engines cannot connect B.Y.H World to high intent Karachi interior fabrication queries.',
   },
   {
     title: 'Enquiries Arrive Unqualified via Generic Messages',
@@ -139,7 +141,7 @@ export const CHAPTER_01_GAINS = [
   {
     title: 'Immediate Luxury Positioning Parity',
     detail:
-      'Align every touchpoint across Reels, digital portfolio, and consultation decks with the black and gold architectural authority already present in the B.Y.H World mark.',
+      'Align every touchpoint across Reels, Instagram portfolio, and consultation decks with the black and gold architectural authority already present in the B.Y.H World mark.',
   },
   {
     title: 'Four Material Showcase Architecture',
@@ -149,7 +151,7 @@ export const CHAPTER_01_GAINS = [
   {
     title: 'Structured Inbound Consultation Pipeline',
     detail:
-      'Replace ad hoc social inquiries with a dedicated digital showroom and WhatsApp scoping flow that captures room type, timeline, and material preferences upfront.',
+      'Replace ad hoc social inquiries with curated Instagram Highlights and a WhatsApp scoping flow that captures room type, timeline, and material preferences upfront.',
   },
   {
     title: 'Compounding Local & Trade Authority',
@@ -169,7 +171,7 @@ export const AUDIT_ASSETS_BUILT = [
     title: 'Distinctive Architectural Black & Gold Brand Mark',
     evidence: 'Official B.Y.H World identity ("Create Your Dream Space") with pitched roof architectural typography.',
     whyItMatters:
-      'The visual identity already signals bespoke residential luxury and craftsmanship, giving Rex Media a coherent foundation to extend across web, video, and print without a costly rebrand.',
+      'The visual identity already signals bespoke residential luxury and craftsmanship, giving Rex Media a coherent foundation to extend across social, video, and print without a costly rebrand.',
   },
   {
     title: 'Active Social Footprint (@byhworld)',
@@ -181,18 +183,18 @@ export const AUDIT_ASSETS_BUILT = [
     title: 'Direct Consultative Project Delivery',
     evidence: 'Operates via bespoke client consulting and multi division project execution in Karachi.',
     whyItMatters:
-      'High ticket custom interior work thrives on trust and direct consultation, creating a clear path from digital discovery to showroom or site meetings.',
+      'High ticket custom interior work thrives on trust and direct consultation, creating a clear path from social discovery to showroom or site meetings.',
   },
 ];
 
 export const AUDIT_OPPORTUNITIES = [
   {
-    title: 'Digital Showroom Transformation (byhworld.com)',
+    title: 'Structured Social & Division Lookbook System',
     status: 'Verified Opportunity',
     observation:
-      'Public web indexing indicates byhworld.com currently displays a minimal updating landing state rather than a full multi division showcase.',
+      'Prospects discovering @byhworld need clear separation between Wood, Metal, Fibreglass, and Glass projects along with shareable specification lookbooks for WhatsApp enquiries.',
     commercialImpact:
-      'Building dedicated Wood, Metal, Fibreglass, and Glass project galleries with specification enquiry forms converts social curiosity into measurable project consultations.',
+      'Curating dedicated Instagram Story Highlights, pinned project showcases, and division PDF lookbooks turns casual profile visits into qualified project consultations.',
   },
   {
     title: 'Local Search & Google Business Profile Presence',
@@ -214,7 +216,7 @@ export const AUDIT_OPPORTUNITIES = [
     title: 'Architect & Interior Designer B2B Pipeline',
     status: 'Requires Internal Pipeline Confirmation',
     observation:
-      'No dedicated trade specification portal or B2B sample kit request workflow is publicly visible.',
+      'No dedicated trade specification dossier or B2B sample kit request workflow is publicly visible.',
     commercialImpact:
       'Recurring trade partnerships with Karachi architects and boutique studios provide predictable multi room fabrication contracts alongside B2C homeowners.',
   },
@@ -235,7 +237,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     counterStrategy:
       'Position B.Y.H World as the custom multi material atelier for bespoke commissions that standardized factory catalogs cannot build.',
     digitalMaturity: {
-      websiteCatalog: 'Full ecommerce & AR',
+      digitalCatalog: 'Full ecommerce & AR',
       reelsAndVideo: 'Consistent corporate campaigns',
       localDiscovery: 'High nationwide search authority',
       customFabrication: 'Modular & standardized systems',
@@ -255,7 +257,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     counterStrategy:
       'Highlight structural material depth across solid joinery, custom metal fabrication, and architectural glazing targeted at villa and commercial budgets.',
     digitalMaturity: {
-      websiteCatalog: 'Active retail ecommerce',
+      digitalCatalog: 'Active retail ecommerce',
       reelsAndVideo: 'High frequency lifestyle Reels',
       localDiscovery: 'Strong retail brand recall',
       customFabrication: 'Limited to ready made stock',
@@ -275,7 +277,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     counterStrategy:
       'Emphasize turnkey architectural integration covering custom partitions, statement staircases and panelling, and bespoke furniture engineered to exact room dimensions.',
     digitalMaturity: {
-      websiteCatalog: 'Retail & Studio storefront',
+      digitalCatalog: 'Retail & Studio storefront',
       reelsAndVideo: 'Seasonal collection showcases',
       localDiscovery: 'Established retail directories',
       customFabrication: 'Catalog collections',
@@ -295,7 +297,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     counterStrategy:
       'Deploy targeted DHA and Clifton video campaigns demonstrating complete room fabrication that unifies furniture, metal accents, glass, and custom surfaces.',
     digitalMaturity: {
-      websiteCatalog: 'Curated boutique showcase',
+      digitalCatalog: 'Curated boutique showcase',
       reelsAndVideo: 'Luxury product highlights',
       localDiscovery: 'Strong DHA Phase 6 presence',
       customFabrication: 'Bespoke luxury furniture',
@@ -315,7 +317,7 @@ export const COMPETITORS: CompetitorProfile[] = [
     counterStrategy:
       'Market B.Y.H World both directly to homeowners as single source execution AND to boutique studios as their premier four division fabrication partner.',
     digitalMaturity: {
-      websiteCatalog: 'Portfolio & Instagram first',
+      digitalCatalog: 'Portfolio & Instagram first',
       reelsAndVideo: 'Site walkthroughs & moodboards',
       localDiscovery: 'Referral & local Instagram reach',
       customFabrication: 'Often subcontracted by trade',
@@ -348,7 +350,7 @@ export const GROWTH_LAYERS: GrowthLayer[] = [
       'Consistent brand recall across B2C and architect decks',
     ],
     blueprintCoords: { x: 185, y: 105 },
-    connectedTo: ['multi-division-production', 'digital-showroom'],
+    connectedTo: ['multi-division-production', 'division-lookbooks'],
   },
   {
     id: 'multi-division-production',
@@ -409,14 +411,14 @@ export const GROWTH_LAYERS: GrowthLayer[] = [
     shortTitle: 'Paid Acquisition',
     category: 'demand',
     categoryLabel: 'Demand & Awareness',
-    classification: 'Paid Media · Meta & Google Search',
+    classification: 'Paid Media · Meta Campaigns & WhatsApp Leads',
     problemSolved:
       'Prevents B.Y.H World from relying solely on referrals by putting high craft interiors in front of active Karachi homeowners and commercial buyers.',
     executionStrategy:
-      'Separate top of funnel video awareness from high intent lead forms and Google Search ads targeting DHA, Clifton, PECHS, and commercial build queries.',
+      'Separate top of funnel video awareness from high intent lead forms and WhatsApp click campaigns targeting DHA, Clifton, PECHS, and commercial build zones.',
     monthlyActivities: [
       'Manage segmented Meta Lead & WhatsApp campaigns by project type (Residential vs. Commercial)',
-      'Run high intent Google Search ads (pending final keyword & ad budget approval)',
+      'Retarget Reel viewers and profile engagers with division specific showcase ads',
       'Continuously test room showcase creatives against material craft creatives',
     ],
     commercialContribution:
@@ -429,27 +431,27 @@ export const GROWTH_LAYERS: GrowthLayer[] = [
     connectedTo: ['conversion-funnel', 'trade-partnerships'],
   },
   {
-    id: 'digital-showroom',
+    id: 'division-lookbooks',
     number: '05',
-    name: 'Digital Showroom & Conversion Architecture',
-    shortTitle: 'Digital Showroom',
+    name: 'Social Showcase & Division Lookbooks',
+    shortTitle: 'Division Lookbooks',
     category: 'conversion',
     categoryLabel: 'Conversion & Retention',
-    classification: 'Owned Infrastructure · byhworld.com',
+    classification: 'Owned Content System · @byhworld & PDF Decks',
     problemSolved:
-      'Solves the current placeholder web gap by giving prospects a fast, architectural digital showroom to browse divisions and submit project scopes.',
+      'Organizes Wood, Metal, Fibreglass, and Glass capabilities so prospective clients can inspect real work without hunting through scattered social posts.',
     executionStrategy:
-      'Design and launch dedicated landing architecture on byhworld.com featuring four division showcases, case study galleries, and an interactive consultation qualifier.',
+      'Build curated Instagram Story Highlight tracks, pinned division carousels, and shareable mobile PDF lookbooks delivered directly inside WhatsApp conversations.',
     monthlyActivities: [
-      'Structure four dedicated division pages (Wood, Metal, Fibreglass, Glass) with project specs',
-      'Integrate instant WhatsApp handoff carrying preselected material & room context',
-      'Optimize mobile speed, visual hierarchy, and consultation form conversion rates',
+      'Maintain four dedicated division lookbooks (Wood, Metal, Fibreglass, Glass) with project specs',
+      'Update pinned Instagram portfolio posts and Story Highlights mapped by room and material',
+      'Deliver instant WhatsApp lookbook handoffs carrying preselected material context',
     ],
     commercialContribution:
-      'Captures high ticket prospects who expect an established website before booking a consultation.',
+      'Captures high ticket prospects who expect organized project proof before booking a consultation.',
     measurementIndicators: [
-      'Website visitor to consultation submission rate',
-      'Division page engagement depth',
+      'Lookbook shares and saves per division',
+      'Profile to WhatsApp enquiry conversion rate',
     ],
     blueprintCoords: { x: 185, y: 265 },
     connectedTo: ['local-geo-seo', 'conversion-funnel'],
@@ -457,28 +459,28 @@ export const GROWTH_LAYERS: GrowthLayer[] = [
   {
     id: 'local-geo-seo',
     number: '06',
-    name: 'Local SEO, GEO & AI Search Visibility',
-    shortTitle: 'SEO, GEO & Maps',
+    name: 'Local SEO & Google Business Profile',
+    shortTitle: 'Local SEO & Maps',
     category: 'discovery',
     categoryLabel: 'Trust & Discovery',
-    classification: 'Search Infrastructure · Google & AI Answers',
+    classification: 'Search Visibility · Google Maps & Local Listings',
     problemSolved:
       'Ensures B.Y.H World appears when homeowners or AI assistants search for bespoke furniture makers, metal and glass fabricators, or turnkey interiors in Karachi.',
     executionStrategy:
-      'Establish verified Google Business Profile authority, Schema.org structured data on byhworld.com, and entity rich material capability pages.',
+      'Establish verified Google Business Profile authority, consistent NAP citations across local directories, and post handover review generation.',
     monthlyActivities: [
-      'Optimize Google Business Profile categories, project listings, and post handover review requests',
-      'Implement structured Schema markup for local business, services, and material divisions',
-      'Author search focused guides answering real Karachi buyer questions on custom fabrication',
+      'Optimize Google Business Profile categories, project updates, and post handover review requests',
+      'Maintain accurate Karachi service area listings and direct call and WhatsApp actions',
+      'Publish division specific posts answering real Karachi buyer questions on custom fabrication',
     ],
     commercialContribution:
       'Builds compounding, organic inbound discovery that lowers long term reliance on paid advertising.',
     measurementIndicators: [
-      'Google Business Profile direction, call, and website clicks',
-      'Verified client review count & organic search impressions',
+      'Google Business Profile direction, call, and messaging clicks',
+      'Verified client review count & local map impressions',
     ],
     blueprintCoords: { x: 390, y: 345 },
-    connectedTo: ['digital-showroom', 'trade-partnerships'],
+    connectedTo: ['division-lookbooks', 'trade-partnerships'],
   },
   {
     id: 'trade-partnerships',
@@ -515,12 +517,12 @@ export const GROWTH_LAYERS: GrowthLayer[] = [
     categoryLabel: 'Conversion & Retention',
     classification: 'Revenue Loop · CRM & Attribution',
     problemSolved:
-      'Prevents warm Instagram, WhatsApp, and web leads from slipping through unfollowed gaps and connects marketing spend directly to booked consultations.',
+      'Prevents warm Instagram, WhatsApp, and referral leads from slipping through unfollowed gaps and connects marketing spend directly to booked consultations.',
     executionStrategy:
       'Deploy structured WhatsApp Business greeting flows, consultation intake tags (Division, Room Scope, Location), and monthly executive reporting.',
     monthlyActivities: [
       'Configure structured WhatsApp & DM qualification prompts before consultation handoff',
-      'Track lead source attribution across Reels, Google Search, byhworld.com, and Trade referrals',
+      'Track lead source attribution across Reels, Paid Ads, Google Maps, and Trade referrals',
       'Deliver monthly commercial review linking creative performance to consultation pipeline',
     ],
     commercialContribution:
@@ -552,7 +554,7 @@ export const CONTENT_PILLARS = [
   {
     number: '03',
     title: 'Material Specification Guides for Homeowners',
-    format: 'Educational Carousels · Web Guides',
+    format: 'Educational Carousels · PDF Lookbooks',
     objective:
       'Demystify solid wood vs. engineered veneer, brushed brass vs. PVD steel, and fluted vs. smoked glass, positioning B.Y.H World as an authoritative advisor.',
   },
@@ -576,11 +578,11 @@ export const ROADMAP_PHASES = [
   {
     phase: 'Phase 01',
     window: 'Days 1 to 30',
-    title: 'Audit Alignment & Digital Foundation',
-    focus: 'Verify internal assets, transform byhworld.com into a multi division showcase, and lock visual standards.',
+    title: 'Audit Alignment & Social Foundation',
+    focus: 'Verify internal assets, organize four division showcases across @byhworld, and lock visual standards.',
     deliverables: [
       'Onboarding audit of historical projects, workshop capacity, and @byhworld analytics',
-      'Information architecture & UI design for byhworld.com (Wood, Metal, Fibreglass, Glass)',
+      'Four division Instagram Highlights, pinned portfolio architecture, and PDF lookbooks',
       'Google Business Profile verification & WhatsApp qualification workflow',
       'First workshop & finished space production shoot in Karachi',
     ],
@@ -588,12 +590,12 @@ export const ROADMAP_PHASES = [
   {
     phase: 'Phase 02',
     window: 'Days 31 to 60',
-    title: 'Showroom Launch & Content Engine',
-    focus: 'Publish the live digital showroom, launch consistent 4 material editorial Reels, and activate local discovery.',
+    title: 'Content Engine & Demand Launch',
+    focus: 'Publish consistent four material editorial Reels, activate local discovery, and launch targeted paid campaigns.',
     deliverables: [
-      'byhworld.com launch with interactive project enquiry & Schema markup',
       'Weekly publishing cadence across @byhworld (workshop craft, spatial reveals, buyer guides)',
-      'Launch initial segmented Meta lead campaigns targeting DHA, Clifton & prime Karachi zones',
+      'Launch initial segmented Meta lead and WhatsApp campaigns targeting DHA, Clifton & prime Karachi zones',
+      'Active Google Business Profile updates and post handover client review collection',
       'Architect & interior designer B2B specification dossier preparation',
     ],
   },
@@ -601,36 +603,12 @@ export const ROADMAP_PHASES = [
     phase: 'Phase 03',
     window: 'Days 61 to 90+',
     title: 'Demand Scaling & Trade Multiplication',
-    focus: 'Scale winning ad creatives, activate Google Search capture, and establish recurring B2B architect partnerships.',
+    focus: 'Scale winning ad creatives, optimize consultation conversion, and establish recurring B2B architect partnerships.',
     deliverables: [
       'Creative optimization based on 60 day cost per qualified consultation attribution',
-      'Google Search campaign activation for high intent bespoke interior & fabrication queries',
+      'Retargeting expansion across high intent Instagram engagers and lookbook viewers',
       'Targeted B2B outreach to Karachi interior design studios & boutique developers',
       'Quarterly executive growth review & next quarter division expansion plan',
     ],
-  },
-];
-
-export const ADD_ON_OPTIONS: AddOnOption[] = [
-  {
-    id: 'showroom-web',
-    name: 'Full Multi Division Website Build (byhworld.com)',
-    cadence: 'One Time',
-    pkrRange: [280000, 420000],
-    summary: 'Custom React and editorial showroom with Wood, Metal, Fibreglass & Glass galleries, SEO Schema, and WhatsApp project scoping.',
-  },
-  {
-    id: 'shoot-day',
-    name: 'Additional Monthly On Site & Workshop Shoot Day',
-    cadence: 'Monthly',
-    pkrRange: [75000, 110000],
-    summary: 'Dedicated cinema crew & production team for extra completed villa and commercial handovers across Karachi.',
-  },
-  {
-    id: 'trade-kit',
-    name: 'B2B Architect Dossier & Material Sample Kit Design',
-    cadence: 'One Time',
-    pkrRange: [95000, 145000],
-    summary: 'Print ready luxury black and gold sample box packaging, specification cards, and digital trade deck.',
   },
 ];
